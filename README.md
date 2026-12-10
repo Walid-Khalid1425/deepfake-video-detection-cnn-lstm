@@ -1,10 +1,16 @@
 # DeepFake Video Detection with a CNN-LSTM Hybrid (Celeb-DF v2)
 
-ARTI 502 – Deep Learning, final project.
+Team project (7 members) for ARTI 502 Deep Learning at Imam Abdulrahman Bin Faisal University (IAU). Original repository: [AlwaleedOnaizan/CNN-LSTM](https://github.com/AlwaleedOnaizan/CNN-LSTM).
 
 A spatial CNN (EfficientNet-B0, ImageNet pre-trained) encodes each face crop and an LSTM
 models the temporal consistency of the sequence. The model is trained end-to-end and compared
 against a CNN-only baseline (temporal average pooling), a CNN-BiLSTM and a CNN-GRU.
+
+## My part: dataset, face extraction and data split
+
+- Downloaded **Celeb-DF v2** (9.5 GB) and wrote the dataset statistics used in the report.
+- **Face extraction** ([`src/extract_faces.py`](src/extract_faces.py)): 20 evenly spaced frames per video, **YuNet** face detector, square crop at 1.3× the face box (to keep the blending edge of fakes), resized to 224×224, saved as one `.npy` per video using 6 CPU processes. Frames with no face fall back to the nearest detected box.
+- **Identity-disjoint split** ([`src/prepare_split.py`](src/prepare_split.py)): `GroupShuffleSplit` by person ID, so no face appears in both training and validation. The official 518 test videos are kept unchanged.
 
 ## Setup
 ```
@@ -49,3 +55,15 @@ models/         YuNet face detector (ONNX)
 outputs/        metadata, per-run metrics & predictions, tables/, figures/
 data/           cached face crops (not in git)
 ```
+
+## Team
+
+| Member | Part |
+|---|---|
+| Abdulaziz BinRuqush | Coordination, introduction, literature review, conclusion |
+| **Waleed Al-Zahrani** | **Dataset, face extraction, data split** |
+| Ahmed Alshehri | Frame sampling, augmentation, number-of-frames study |
+| Abdulrahman Almokainzi | CNN-only baseline and repeated runs |
+| Hassan Leskafi | CNN-LSTM model, training and error analysis |
+| Meshari Albati | BiLSTM and GRU models, significance tests, comparison |
+| Alwaleed Alonaizan | GitHub repository, tuning, evaluation and plots |
